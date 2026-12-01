@@ -620,3 +620,10 @@ Registro de cada sesión relevante en la que un desarrollador trabajó con IA. D
   - Corrección: un agente había guardado con mala codificación (`CÃ³digo`) las descripciones de `@ApiSchema` de identidad.
   - Verificación: `tsc` y lint OK; capturas de Swagger UI con Playwright para comprobar las secciones y las tablas.
 - Cuarta ronda: el desarrollador revisó las secciones de modelos y pidió volver atrás. Se quitó `secciones-modelos.ts`; los schemas quedan solo en la sección "Schemas" de Swagger UI, agrupados por prefijo. Se conservan `defaultModelExpandDepth: 3` y la corrección de codificación.
+
+## 2026-11-30 — Matriz de trazabilidad al cierre [US12, US22]
+
+- Pedido: al medir los OKR del informe final, RN-PLAN-16 figuraba sin test y RN-PLAN-23 no tenía fila en la matriz.
+- Verificación: las dos reglas tienen tests desde US12 (21/11) y US22 (24/11) en back y front; la matriz no se había actualizado en esos commits. RN-NOT-02 y 03 ya estaban cubiertas por la fila RN-NOT-01 … RN-NOT-04.
+- Cambio: filas de RN-PLAN-16 y RN-PLAN-23 con sus tests, pantalla y tests del front en US22, y nota del cierre. Solo documentación: no se tocaron tests ni código.
+- Resultado: todas las reglas vigentes tienen test o se cumplen por diseño (RN-PLAN-17).
