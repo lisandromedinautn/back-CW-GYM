@@ -2,6 +2,7 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  Index,
   JoinColumn,
   ManyToOne,
   OneToMany,
@@ -10,6 +11,7 @@ import {
 
 /** Esquema de persistencia de `Rutina`. No es la entidad de dominio: el mapper las traduce. */
 @Entity('rutinas')
+@Index('idx_rutinas_profesor_creada', ['profesorUsuarioId', 'creadaEn'])
 export class RutinaEsquema {
   @PrimaryColumn('uuid')
   id!: string;

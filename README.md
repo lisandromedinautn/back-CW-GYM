@@ -23,6 +23,21 @@ yarn seed                        # datos iniciales (el Admin llega con US00)
 yarn start:dev                   # API en http://localhost:3000
 ```
 
+## Índices de planificación (T27)
+
+TypeORM crea los índices declarados en los esquemas al arrancar con `BD_SINCRONIZAR=true`. Para una base existente que administra su esquema con `BD_SINCRONIZAR=false`, aplicá estas sentencias individualmente, fuera de una transacción, con el usuario que administra el esquema:
+
+```sql
+CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_planes_profesor_fecha_inicio
+    ON planes (profesor_usuario_id, fecha_inicio);
+CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_rutinas_profesor_creada
+    ON rutinas (profesor_usuario_id, creada_en);
+CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_plan_alumnos_alumno_plan
+    ON plan_alumnos (alumno_id, plan_id);
+```
+
+La creación concurrente permite seguir escribiendo durante la construcción, pero puede tardar más. Si se interrumpe, comprobá en `pg_index.indisvalid` si quedó un índice inválido: hay que eliminarlo antes de reintentar, porque `IF NOT EXISTS` no lo reconstruye.
+
 ## Datos para probar US12
 
 Después de `yarn seed`, ingresá como `us12-profesor01@cwgym.test` o `us12-profesor02@cwgym.test` con la contraseña indicada en `SEMILLA_CONTRASENIA` del `.env`. Cada profesor tiene dos alumnos vinculados y un plan vigente de 28 días de descanso. El primer alumno está asignado y el segundo está disponible para agregar. Los alumnos usan `us12-alumno01@cwgym.test` a `us12-alumno04@cwgym.test` con la misma contraseña.
