@@ -2,6 +2,7 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  Index,
   JoinColumn,
   ManyToOne,
   OneToMany,
@@ -11,6 +12,7 @@ import {
 
 /** Esquema de persistencia de `Plan`. No es la entidad de dominio: el mapper las traduce. */
 @Entity('planes')
+@Index('idx_planes_profesor_fecha_inicio', ['profesorUsuarioId', 'fechaInicio'])
 export class PlanEsquema {
   @PrimaryColumn('uuid')
   id!: string;
@@ -64,6 +66,7 @@ export class DiaPlanEsquema {
 
 /** Alumno asignado al plan (RN-PLAN-12). El id es el del alumno de Identidad. */
 @Entity('plan_alumnos')
+@Index('idx_plan_alumnos_alumno_plan', ['alumnoId', 'planId'])
 export class PlanAlumnoEsquema {
   @PrimaryColumn({ name: 'plan_id', type: 'uuid' })
   planId!: string;
